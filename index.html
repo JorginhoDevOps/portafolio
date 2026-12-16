@@ -213,11 +213,11 @@
     // Menú: Inicio + un enlace externo por proyecto
     navList.innerHTML = '<li><a href="#inicio" class="nav__link" data-sec="inicio">Inicio</a></li>' +
       '<li><a href="#proyectos" class="nav__link" data-sec="proyectos">Proyectos</a></li>' +
-      PROYECTOS.map(p => `<li><a href="${p.url}" class="nav__link">${p.menu}</a></li>`).join("") +
+      PROYECTOS.map(p => `<li><a href="${p.url}" class="nav__link" target="_blank" rel="noopener">${p.menu}</a></li>`).join("") +
       '<li><a href="#contacto" class="nav__link" data-sec="contacto">Contacto</a></li>';
 
     cards.innerHTML = PROYECTOS.map((p, i) => `
-      <a class="card" href="${p.url}">
+      <a class="card" href="${p.url}" target="_blank" rel="noopener">
         <span class="card__num">0${i + 1}</span>
         <h3>${p.titulo}</h3>
         <p>${p.texto}</p>
