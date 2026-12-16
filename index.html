@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portafolio de Jorge Armando Moreno Vargas, estudiante de Ingeniería de Sistemas: hoja de vida web, SRM DEVs y Centro de Apoyo.">
+  <title>Portafolio | Jorge Moreno</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1b2a'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'%3EJM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #eef1f5;
+      --text: #0d1b2a;
+      --muted: #415a77;
+      --accent: #2f6fed;
+      --card: #ffffff;
+      --line: rgba(65, 90, 119, .25);
+      --header-h: 72px;
+      --font-title: "Space Grotesk", "Inter", system-ui, sans-serif;
+      --font-text: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1420; --bg-soft: #111e2e; --text: #e8edf3; --muted: #9db0c5;
+        --accent: #6c9cff; --card: #14233a; --line: rgba(157, 176, 197, .25);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0b1420; --bg-soft: #111e2e; --text: #e8edf3; --muted: #9db0c5;
+      --accent: #6c9cff; --card: #14233a; --line: rgba(157, 176, 197, .25);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: var(--header-h); }
+    body {
+      font-family: var(--font-text); font-size: 17px; line-height: 1.65;
+      color: var(--text); background: var(--bg); -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    ul { list-style: none; }
+    h1, h2, h3 { font-family: var(--font-title); line-height: 1.15; font-weight: 600; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Menú */
+    .header {
+      position: sticky; top: 0; z-index: 50; height: var(--header-h);
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+    }
+    .header__inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
+    .brand { font-family: var(--font-title); font-weight: 700; font-size: 20px; text-decoration: none; letter-spacing: -.01em; }
+    .brand span { color: var(--accent); }
+    .nav__list { display: flex; align-items: center; gap: 28px; }
+    .nav__link {
+      font-size: 15px; font-weight: 500; text-decoration: none; padding: 6px 0;
+      border-bottom: 2px solid transparent; transition: border-color .2s, color .2s;
+    }
+    .nav__link:hover { border-bottom-color: var(--line); }
+    .nav__link.is-active { border-bottom-color: var(--accent); color: var(--accent); }
+    .tools { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+      background: none; border: 1px solid var(--line); color: var(--text); font-size: 18px;
+    }
+    .icon-btn:hover { background: var(--bg-soft); }
+    .nav-toggle { display: none; }
+
+    /* Hero */
+    .hero { padding: 96px 0 88px; background: var(--bg-soft); }
+    .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+    .hero h1 { font-size: clamp(38px, 6vw, 68px); letter-spacing: -.03em; font-weight: 700; margin-bottom: 20px; }
+    .hero p { font-size: 19px; color: var(--muted); max-width: 600px; margin-bottom: 32px; }
+    .btn {
+      display: inline-block; padding: 14px 28px; border-radius: 999px; font-weight: 500; font-size: 15px;
+      text-decoration: none; background: var(--text); color: var(--bg); transition: opacity .2s, transform .2s;
+    }
+    .btn:hover { opacity: .85; transform: translateY(-1px); }
+    .btn--ghost { background: none; color: var(--text); border: 1px solid var(--line); margin-left: 8px; }
+
+    /* Proyectos */
+    .section { padding: 88px 0; }
+    .section__title { font-size: clamp(28px, 3.6vw, 40px); letter-spacing: -.015em; margin-bottom: 12px; }
+    .section__intro { color: var(--muted); max-width: 560px; margin-bottom: 48px; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .card {
+      display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line);
+      border-radius: 16px; padding: 28px; text-decoration: none;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+    }
+    .card:hover, .card:focus-visible { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 12px 30px rgba(13, 27, 42, .12); }
+    .card__num { font-family: var(--font-title); font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 20px; }
+    .card h3 { font-size: 24px; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 16px; margin-bottom: 20px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+    .tag { font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 999px; background: var(--bg-soft); color: var(--muted); }
+    .card__cta { margin-top: auto; font-weight: 500; color: var(--accent); }
+    .card__cta::after { content: " →"; transition: margin-left .2s; }
+    .card:hover .card__cta::after { margin-left: 4px; }
+
+    /* Contacto */
+    .section--soft { background: var(--bg-soft); }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .footer { padding: 28px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+
+    @media (max-width: 860px) {
+      .cards { grid-template-columns: 1fr; }
+      .nav-toggle { display: inline-flex; }
+      .nav {
+        position: absolute; top: var(--header-h); left: 0; right: 0; background: var(--bg);
+        border-bottom: 1px solid var(--line); max-height: 0; overflow: hidden; transition: max-height .3s ease;
+      }
+      .nav.is-open { max-height: 380px; }
+      .nav__list { flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 24px 24px; }
+      .nav__link { font-size: 17px; padding: 10px 0; }
+      .hero { padding: 64px 0; }
+      .section { padding: 64px 0; }
+      .btn--ghost { margin: 12px 0 0; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="brand">Jorge<span>.</span>Moreno</a>
+
+      <nav class="nav" id="nav" aria-label="Navegación principal">
+        <ul class="nav__list" id="navList"></ul>
+      </nav>
+
+      <div class="tools">
+        <button class="icon-btn" id="themeBtn" aria-label="Cambiar tema">🌙</button>
+        <button class="icon-btn nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="inicio" class="hero">
+      <div class="container">
+        <p class="eyebrow">Portafolio · Ingeniería de Sistemas</p>
+        <h1>Jorge Armando<br>Moreno Vargas</h1>
+        <p>Estudiante de Ingeniería de Sistemas en la UPDS. Aquí reúno mis proyectos web: elige uno del menú para abrirlo.</p>
+        <a href="#proyectos" class="btn">Ver proyectos</a>
+        <a href="#contacto" class="btn btn--ghost">Contacto</a>
+      </div>
+    </section>
+
+    <section id="proyectos" class="section">
+      <div class="container">
+        <h2 class="section__title">Proyectos</h2>
+        <p class="section__intro">Cada proyecto es un sitio independiente en Vercel. Al abrirlo te lleva directo a él.</p>
+        <div class="cards" id="cards"></div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section section--soft">
+      <div class="container">
+        <h2 class="section__title">Contacto</h2>
+        <p class="section__intro">El código de cada proyecto está en GitHub. También puedes encontrarme en LinkedIn.</p>
+        <div class="links">
+          <a class="btn" href="https://github.com/JorginhoDevOps" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn--ghost" style="margin-left:0" href="https://www.linkedin.com/in/jorge-armando-moreno-vargas-b238a0175" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">© <span id="year">2026</span> Jorge Armando Moreno Vargas.</div>
+  </footer>
+
+  <script>
+    /* ====== EDITA SOLO ESTA LISTA ======
+       url: la dirección de Vercel de cada proyecto (sin barra final no importa). */
+    const PROYECTOS = [
+      {
+        id: "hoja-de-vida",
+        menu: "Hoja de vida",
+        titulo: "Hoja de vida web",
+        texto: "Mi perfil profesional, experiencia, formación y habilidades en una página con tema claro y oscuro.",
+        tags: ["HTML5", "CSS3", "JavaScript"],
+        url: "https://hoja-de-vida-jorge-moreno.vercel.app/"
+      },
+      {
+        id: "srm-devs",
+        menu: "SRM DEVs",
+        titulo: "SRM DEVs",
+        texto: "Sitio del equipo de desarrollo web Serrano, Ruiz y Moreno: nosotros, servicios, cómo trabajamos y contacto.",
+        tags: ["HTML5", "CSS3", "Responsive"],
+        url: "https://srm-devs.vercel.app/"
+      },
+      {
+        id: "centro-de-apoyo",
+        menu: "Centro de apoyo",
+        titulo: "Centro de apoyo",
+        texto: "Portal institucional para un centro de apoyo escolar de Santa Cruz: propuesta, servicios y contacto.",
+        tags: ["HTML5", "CSS3", "Portal institucional"],
+        url: "https://centro-de-apoyo.vercel.app/"
+      }
+    ];
+    /* =================================== */
+
+    const navList = document.getElementById("navList");
+    const cards = document.getElementById("cards");
+
+    // Menú: Inicio + un enlace externo por proyecto
+    navList.innerHTML = '<li><a href="#inicio" class="nav__link" data-sec="inicio">Inicio</a></li>' +
+      '<li><a href="#proyectos" class="nav__link" data-sec="proyectos">Proyectos</a></li>' +
+      PROYECTOS.map(p => `<li><a href="${p.url}" class="nav__link">${p.menu}</a></li>`).join("") +
+      '<li><a href="#contacto" class="nav__link" data-sec="contacto">Contacto</a></li>';
+
+    cards.innerHTML = PROYECTOS.map((p, i) => `
+      <a class="card" href="${p.url}">
+        <span class="card__num">0${i + 1}</span>
+        <h3>${p.titulo}</h3>
+        <p>${p.texto}</p>
+        <div class="tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join("")}</div>
+        <span class="card__cta">Abrir proyecto</span>
+      </a>`).join("");
+
+    // Resaltar la sección visible en el menú
+    const links = [...document.querySelectorAll(".nav__link[data-sec]")];
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.toggle("is-active", l.dataset.sec === e.target.id));
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    ["inicio", "proyectos", "contacto"].forEach(id => io.observe(document.getElementById(id)));
+
+    // Menú móvil
+    const nav = document.getElementById("nav");
+    const toggle = document.getElementById("navToggle");
+    const setMenu = open => {
+      nav.classList.toggle("is-open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "✕" : "☰";
+    };
+    toggle.addEventListener("click", () => setMenu(!nav.classList.contains("is-open")));
+    nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+    // Tema claro/oscuro (si el navegador bloquea el almacenamiento, funciona igual)
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("themeBtn");
+    const isDark = () => root.dataset.theme === "dark" ||
+      (!root.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+    const paint = () => { themeBtn.textContent = isDark() ? "☀️" : "🌙"; };
+    try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (e) {}
+    themeBtn.addEventListener("click", () => {
+      root.dataset.theme = isDark() ? "light" : "dark";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+      paint();
+    });
+    paint();
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
