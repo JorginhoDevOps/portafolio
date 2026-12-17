@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/*
+  1. MODO OSCURO POR CLASE (.dark en <html>)
+  En Tailwind v4 definimos la variante "dark" para que responda
+  a la clase .dark cuando el usuario pulsa el botón de tema.
+*/
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  2. PERSONALIZACIÓN DEL FRAMEWORK (@theme)
+  Sobrescribimos y registramos nuestros propios tokens de color y tipografía
+  inspirados en la paleta sobria de SRM DEVs. Tailwind genera automáticamente
+  clases como bg-navy, text-platinum, border-steel, font-display, etc.
+*/
+@theme {
+  --color-navy: #0D1B2A;
+  --color-navy-soft: #132234;
+  --color-navy-card: #17283D;
+  --color-steel: #415A77;
+  --color-digital: #778DA9;
+  --color-platinum: #E0E1DD;
+
+  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono-tech: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/*
+  3. COMPORTAMIENTO BASE Y ACCESIBILIDAD
+*/
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-digital);
+  outline-offset: 3px;
+}
+
+/*
+  4. ANIMACIONES PROPIAS (@keyframes)
+  - marquee-scroll: desplaza continuamente la cinta de tecnologías.
+  - slide-progress: llena la barra de progreso de cada slide del carrusel.
+*/
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.marquee-wrap:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes slide-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.progress-fill {
+  transform-origin: left;
+  animation: slide-progress 5.5s linear forwards;
+}
+
+.carousel-paused .progress-fill {
+  animation-play-state: paused;
+}
+
+/* Respeta la preferencia del sistema si el usuario reduce animaciones */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .progress-fill {
+    animation: none !important;
+  }
+}

@@ -1,110 +1,465 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Portafolio de Jorge Armando Moreno Vargas, estudiante de Ingeniería de Sistemas: hoja de vida web, SRM DEVs y Centro de apoyo.">
-  <title>Portafolio | Jorge Moreno</title>
+  <meta name="description" content="Portafolio web de Jorge Armando Moreno Vargas, estudiante de Ingeniería de Sistemas (UPDS): Proyecto Socioformativo Centro de Apoyo Escolar, SRM DEVs y Hoja de vida web.">
+  <title>Portafolio | Jorge Armando Moreno Vargas</title>
   <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body>
+<body class="font-sans antialiased bg-[#F7F8F6] text-navy dark:bg-navy dark:text-platinum transition-colors duration-200">
 
-  <header class="header">
-    <div class="container header__inner">
-      <a href="#inicio" class="brand">Jorge<span>.</span>Moreno</a>
+  <!-- ==================== CABECERA Y NAVEGACIÓN ==================== -->
+  <header class="sticky top-0 z-50 border-b border-steel/20 dark:border-platinum/12 bg-[#F7F8F6]/90 dark:bg-navy/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-4">
+      <a href="#inicio" class="flex items-center gap-2.5">
+        <span class="font-display text-2xl font-bold tracking-wide text-navy dark:text-white">JM</span>
+        <span class="hidden sm:inline-block h-4 w-px bg-steel/35 dark:bg-platinum/20" aria-hidden="true"></span>
+        <span class="hidden sm:inline font-mono-tech text-xs text-steel dark:text-digital">Jorge Moreno</span>
+      </a>
 
-      <nav class="nav" id="nav" aria-label="Navegación principal">
-        <ul class="nav__list">
-          <li><a href="#inicio" class="nav__link" data-sec="inicio">Inicio</a></li>
-          <li><a href="#proyectos" class="nav__link" data-sec="proyectos">Proyectos</a></li>
-          <li><a href="https://hoja-de-vida-jorge-moreno.vercel.app/" class="nav__link" target="_blank" rel="noopener">Hoja de vida</a></li>
-          <li><a href="https://srm-devs.vercel.app/" class="nav__link" target="_blank" rel="noopener">SRM DEVs</a></li>
-          <li><a href="https://centro-de-apoyo.vercel.app/" class="nav__link" target="_blank" rel="noopener">Centro de apoyo</a></li>
-          <li><a href="#contacto" class="nav__link" data-sec="contacto">Contacto</a></li>
-        </ul>
+      <!-- Menú de escritorio -->
+      <nav class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.14em] text-steel dark:text-digital" aria-label="Navegación principal">
+        <a href="#proyectos" class="hover:text-navy dark:hover:text-white transition">Proyectos</a>
+        <a href="#capacidades" class="hover:text-navy dark:hover:text-white transition">Capacidades</a>
+        <a href="#proceso" class="hover:text-navy dark:hover:text-white transition">Proceso</a>
+        <a href="#contacto" class="hover:text-navy dark:hover:text-white transition">Contacto</a>
       </nav>
 
-      <div class="tools">
-        <button class="icon-btn" id="themeBtn" aria-label="Cambiar tema">🌙</button>
-        <button class="icon-btn nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">☰</button>
+      <!-- Acciones derecha -->
+      <div class="flex items-center gap-2.5">
+        <button id="themeBtn" type="button" class="cursor-pointer h-9 px-3 rounded-full border border-steel/30 dark:border-platinum/20 text-xs font-medium text-steel dark:text-platinum hover:bg-platinum/50 dark:hover:bg-navy-card transition" aria-label="Cambiar entre tema claro y oscuro">
+          Claro
+        </button>
+        <a href="#contacto" class="hidden sm:inline-flex items-center gap-1.5 h-9 px-4 rounded-full bg-navy text-white dark:bg-platinum dark:text-navy text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition">
+          Hablemos <span aria-hidden="true">↗</span>
+        </a>
+        <!-- Botón hamburguesa para móviles -->
+        <button id="navToggle" type="button" class="md:hidden cursor-pointer w-9 h-9 rounded-full border border-steel/30 dark:border-platinum/20 flex items-center justify-center text-sm text-navy dark:text-platinum hover:bg-platinum/50 dark:hover:bg-navy-card transition" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobileNav">
+          ☰
+        </button>
       </div>
     </div>
+
+    <!-- Menú desplegable en móvil -->
+    <nav id="mobileNav" class="hidden md:hidden border-t border-steel/15 dark:border-platinum/10 bg-[#F7F8F6] dark:bg-navy px-5 py-4" aria-label="Navegación móvil">
+      <ul class="flex flex-col gap-3 text-sm font-semibold uppercase tracking-[0.12em] text-steel dark:text-digital">
+        <li><a href="#proyectos" class="block py-1.5 hover:text-navy dark:hover:text-white transition">Proyectos</a></li>
+        <li><a href="#capacidades" class="block py-1.5 hover:text-navy dark:hover:text-white transition">Capacidades</a></li>
+        <li><a href="#proceso" class="block py-1.5 hover:text-navy dark:hover:text-white transition">Proceso</a></li>
+        <li><a href="#contacto" class="block py-1.5 hover:text-navy dark:hover:text-white transition">Contacto</a></li>
+      </ul>
+    </nav>
   </header>
 
   <main>
-    <section id="inicio" class="hero">
-      <div class="container">
-        <p class="eyebrow">Portafolio · Ingeniería de Sistemas</p>
-        <h1>Jorge Armando<br>Moreno Vargas</h1>
-        <p>Estudiante de Ingeniería de Sistemas en la UPDS. Aquí reúno mis proyectos web: elige uno del menú para abrirlo.</p>
-        <a href="#proyectos" class="btn">Ver proyectos</a>
-        <a href="#contacto" class="btn btn--ghost">Contacto</a>
-      </div>
-    </section>
+    <!-- ==================== HERO PERSONALIZADO ==================== -->
+    <section id="inicio" class="relative overflow-hidden border-b border-steel/20 dark:border-platinum/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-end">
 
-    <section id="proyectos" class="section">
-      <div class="container">
-        <h2 class="section__title">Proyectos</h2>
-        <p class="section__intro">Cada proyecto es un sitio independiente en Vercel. Al abrirlo se muestra en una pestaña nueva.</p>
-
-        <div class="cards">
-          <a class="card" href="https://hoja-de-vida-jorge-moreno.vercel.app/" target="_blank" rel="noopener">
-            <span class="card__num">01</span>
-            <h3>Hoja de vida web</h3>
-            <p>Mi perfil profesional, experiencia, formación y habilidades en una página con tema claro y oscuro.</p>
-            <div class="tags">
-              <span class="tag">HTML5</span>
-              <span class="tag">CSS3</span>
-              <span class="tag">JavaScript</span>
+          <!-- Columna izquierda: Presentación -->
+          <div class="lg:col-span-7 relative z-10 pb-2 lg:pb-8">
+            <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-steel dark:text-digital mb-4">
+              Portafolio · Diseño Web I (SIS-0140) · UPDS
+            </p>
+            <h1 class="font-display font-bold uppercase text-[64px] sm:text-[88px] lg:text-[104px] leading-[0.87] tracking-[-0.01em] text-navy dark:text-white mb-6">
+              JORGE<br>
+              <span class="text-steel dark:text-digital">MORENO</span>
+            </h1>
+            <p class="text-base sm:text-lg text-steel dark:text-platinum/75 max-w-xl leading-relaxed mb-8">
+              Estudiante de Ingeniería de Sistemas en Santa Cruz de la Sierra. Construyo sitios web ordenados, responsivos y accesibles combinando estructura semántica, Tailwind CSS y trabajo colaborativo.
+            </p>
+            <div class="flex flex-wrap items-center gap-3.5">
+              <a href="#proyectos" class="inline-flex items-center gap-2 px-6 py-3 rounded-md bg-navy text-white dark:bg-platinum dark:text-navy text-xs font-semibold uppercase tracking-[0.14em] hover:opacity-90 transition">
+                Ver proyectos <span aria-hidden="true">↗</span>
+              </a>
+              <a href="https://hoja-de-vida-jorge-moreno.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-md border border-steel/35 dark:border-platinum/25 text-xs font-semibold uppercase tracking-[0.14em] text-navy dark:text-platinum hover:border-navy dark:hover:border-white transition">
+                Hoja de vida <span aria-hidden="true">↗</span>
+              </a>
             </div>
-            <span class="card__cta">Abrir proyecto</span>
-          </a>
+          </div>
 
-          <a class="card" href="https://srm-devs.vercel.app/" target="_blank" rel="noopener">
-            <span class="card__num">02</span>
-            <h3>SRM DEVs</h3>
-            <p>Sitio del equipo de desarrollo web Serrano, Ruiz y Moreno: nosotros, servicios, cómo trabajamos y contacto.</p>
-            <div class="tags">
-              <span class="tag">HTML5</span>
-              <span class="tag">CSS3</span>
-              <span class="tag">Responsive</span>
-            </div>
-            <span class="card__cta">Abrir proyecto</span>
-          </a>
+          <!-- Columna derecha: Retrato formal sin fondo -->
+          <div class="lg:col-span-5 relative flex items-end justify-center lg:justify-end">
+            <div class="relative w-72 sm:w-80 lg:w-[360px]">
+              <div class="pointer-events-none absolute -top-2 -right-3 w-64 h-64 sm:w-72 sm:h-72 rounded-full border border-steel/25 dark:border-platinum/18 [clip-path:inset(0_0_15%_42%)]" aria-hidden="true"></div>
 
-          <a class="card" href="https://centro-de-apoyo.vercel.app/" target="_blank" rel="noopener">
-            <span class="card__num">03</span>
-            <h3>Centro de apoyo</h3>
-            <p>Portal institucional para un centro de apoyo escolar de Santa Cruz: propuesta, servicios y contacto.</p>
-            <div class="tags">
-              <span class="tag">HTML5</span>
-              <span class="tag">CSS3</span>
-              <span class="tag">Portal institucional</span>
+              <img
+                src="assets/img/jorge-formal.png"
+                alt="Retrato formal de Jorge Armando Moreno Vargas"
+                width="600"
+                height="800"
+                class="relative z-10 w-full h-auto block select-none drop-shadow-[0_18px_32px_rgba(13,27,42,0.35)] [mask-image:linear-gradient(to_bottom,black_82%,transparent_100%)]"
+              >
+
+              <div class="hidden sm:block absolute bottom-8 -right-2 z-20 text-right">
+                <p class="font-mono-tech text-[10px] uppercase tracking-[0.2em] text-steel dark:text-digital">Santa Cruz · BO</p>
+                <p class="font-display text-lg font-bold uppercase tracking-wide text-navy dark:text-white leading-tight">Ing. de Sistemas</p>
+              </div>
             </div>
-            <span class="card__cta">Abrir proyecto</span>
-          </a>
+          </div>
+        </div>
+
+        <!-- Franja resumen con datos reales -->
+        <div class="relative z-20 -mt-2 rounded-xl border border-steel/20 dark:border-platinum/12 bg-white/85 dark:bg-navy-soft/95 backdrop-blur-sm grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-steel/15 dark:divide-platinum/10">
+          <div class="p-5 sm:p-6">
+            <p class="font-display text-3xl sm:text-4xl font-bold text-navy dark:text-white">03</p>
+            <p class="font-mono-tech text-[11px] uppercase tracking-wider text-steel dark:text-digital mt-1">Sitios en Vercel</p>
+          </div>
+          <div class="p-5 sm:p-6">
+            <p class="font-display text-3xl sm:text-4xl font-bold text-navy dark:text-white">UPDS</p>
+            <p class="font-mono-tech text-[11px] uppercase tracking-wider text-steel dark:text-digital mt-1">Ing. de Sistemas</p>
+          </div>
+          <div class="p-5 sm:p-6">
+            <p class="font-display text-3xl sm:text-4xl font-bold text-navy dark:text-white">SRM</p>
+            <p class="font-mono-tech text-[11px] uppercase tracking-wider text-steel dark:text-digital mt-1">Equipo Web · Interfaces</p>
+          </div>
+          <div class="p-5 sm:p-6">
+            <p class="font-display text-3xl sm:text-4xl font-bold text-navy dark:text-white">W3C</p>
+            <p class="font-mono-tech text-[11px] uppercase tracking-wider text-steel dark:text-digital mt-1">Estándares &amp; A11y</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="contacto" class="section section--soft">
-      <div class="container">
-        <h2 class="section__title">Contacto</h2>
-        <p class="section__intro">El código de cada proyecto está en GitHub. También puedes encontrarme en LinkedIn.</p>
-        <div class="links">
-          <a class="btn" href="https://github.com/JorginhoDevOps" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn btn--ghost btn--first" href="https://www.linkedin.com/in/jorge-armando-moreno-vargas-b238a0175" target="_blank" rel="noopener">LinkedIn</a>
+    <!-- ==================== CARRUSEL AUTOMOVIBLE DE MOCKUPS ==================== -->
+    <section id="proyectos" class="py-16 sm:py-20 border-b border-steel/20 dark:border-platinum/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+
+        <!-- Cabecera + Controles -->
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-steel dark:text-digital mb-2">
+              Proyectos publicados · Vista previa real
+            </p>
+            <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight text-navy dark:text-white">
+              Mockups en vivo
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="prevSlide" type="button" class="cursor-pointer w-10 h-10 rounded-full border border-steel/30 dark:border-platinum/20 flex items-center justify-center hover:bg-platinum/50 dark:hover:bg-navy-card transition" aria-label="Proyecto anterior">
+              ←
+            </button>
+            <button id="nextSlide" type="button" class="cursor-pointer w-10 h-10 rounded-full border border-steel/30 dark:border-platinum/20 flex items-center justify-center hover:bg-platinum/50 dark:hover:bg-navy-card transition" aria-label="Siguiente proyecto">
+              →
+            </button>
+            <button id="pauseBtn" type="button" class="cursor-pointer h-10 px-3.5 rounded-full border border-steel/30 dark:border-platinum/20 font-mono-tech text-xs text-steel dark:text-digital hover:bg-platinum/50 dark:hover:bg-navy-card transition">
+              Pausar
+            </button>
+          </div>
+        </div>
+
+        <!-- Contenedor principal del carrusel -->
+        <article id="projectCarousel" class="rounded-2xl border border-steel/20 dark:border-platinum/12 bg-white dark:bg-navy-soft overflow-hidden shadow-sm">
+          <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch">
+
+            <!-- Zona visual de Mockups (Escritorio + Celular) -->
+            <div class="lg:col-span-7 p-6 sm:p-8 lg:p-10 bg-[#ECEEEB] dark:bg-[#0A1522] flex items-center justify-center relative border-b lg:border-b-0 lg:border-r border-steel/15 dark:border-platinum/10">
+              <div class="w-full max-w-[580px] relative pb-6 pr-2 sm:pr-8">
+
+                <!-- Mockup Laptop / Navegador -->
+                <div class="rounded-xl overflow-hidden border border-steel/30 dark:border-platinum/15 bg-navy shadow-2xl">
+                  <div class="h-8 px-3 bg-[#152436] border-b border-white/10 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-1.5" aria-hidden="true">
+                      <span class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
+                      <span class="w-2.5 h-2.5 rounded-full bg-white/25"></span>
+                    </div>
+                    <div id="mockupUrlBar" class="flex-1 max-w-[280px] mx-auto text-center font-mono-tech text-[10px] text-platinum/70 bg-navy/80 rounded px-2 py-0.5 truncate">
+                      centro-de-apoyo.vercel.app
+                    </div>
+                    <span class="font-mono-tech text-[10px] text-digital">LIVE</span>
+                  </div>
+
+                  <!-- Viewport Desktop (1280x800 escalado con JS) -->
+                  <div id="desktopViewport" class="relative w-full aspect-[16/10] bg-white overflow-hidden">
+                    <iframe
+                      src="https://centro-de-apoyo.vercel.app/"
+                      title="Vista escritorio de Centro de Apoyo Escolar"
+                      class="mockup-desktop-iframe absolute top-0 left-0 w-[1280px] h-[800px] border-0 origin-top-left pointer-events-none transition-opacity duration-500 opacity-100"
+                      loading="eager"
+                    ></iframe>
+                    <iframe
+                      src="https://srm-devs.vercel.app/"
+                      title="Vista escritorio de SRM DEVs"
+                      class="mockup-desktop-iframe absolute top-0 left-0 w-[1280px] h-[800px] border-0 origin-top-left pointer-events-none transition-opacity duration-500 opacity-0"
+                      loading="lazy"
+                    ></iframe>
+                    <iframe
+                      src="https://hoja-de-vida-jorge-moreno.vercel.app/"
+                      title="Vista escritorio de Hoja de vida web"
+                      class="mockup-desktop-iframe absolute top-0 left-0 w-[1280px] h-[800px] border-0 origin-top-left pointer-events-none transition-opacity duration-500 opacity-0"
+                      loading="lazy"
+                    ></iframe>
+                  </div>
+                </div>
+
+                <!-- Base sutil del portátil -->
+                <div class="mx-auto w-[92%] h-2.5 rounded-b-lg bg-gradient-to-b from-steel/45 to-steel/20 dark:from-platinum/20 dark:to-platinum/5" aria-hidden="true"></div>
+
+                <!-- Mockup Celular superpuesto (muestra la versión responsive real) -->
+                <div class="hidden sm:block absolute right-0 bottom-0 w-[126px] rounded-[22px] p-1.5 bg-[#152436] border border-platinum/25 shadow-2xl">
+                  <div class="mx-auto w-10 h-1 rounded-full bg-white/25 mb-1.5" aria-hidden="true"></div>
+                  <div id="mobileViewport" class="relative w-full aspect-[9/18.5] rounded-[15px] overflow-hidden bg-white">
+                    <iframe
+                      src="https://centro-de-apoyo.vercel.app/"
+                      title="Vista móvil de Centro de Apoyo Escolar"
+                      class="mockup-mobile-iframe absolute top-0 left-0 w-[390px] h-[800px] border-0 origin-top-left pointer-events-none transition-opacity duration-500 opacity-100"
+                      loading="eager"
+                    ></iframe>
+                    <iframe
+                      src="https://srm-devs.vercel.app/"
+                      title="Vista móvil de SRM DEVs"
+                      class="mockup-mobile-iframe absolute top-0 left-0 w-[390px] h-[800px] border-0 origin-top-left pointer-events-none transition-opacity duration-500 opacity-0"
+                      loading="lazy"
+                    ></iframe>
+                    <iframe
+                      src="https://hoja-de-vida-jorge-moreno.vercel.app/"
+                      title="Vista móvil de Hoja de vida web"
+                      class="mockup-mobile-iframe absolute top-0 left-0 w-[390px] h-[800px] border-0 origin-top-left pointer-events-none transition-opacity duration-500 opacity-0"
+                      loading="lazy"
+                    ></iframe>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- Ficha editorial del proyecto activo -->
+            <div class="lg:col-span-5 p-7 sm:p-9 flex flex-col justify-between" aria-live="polite">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-5">
+                  <span id="slideTag" class="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-steel dark:text-digital">
+                    01 / Proyecto Socioformativo · SIS-0140
+                  </span>
+                  <span id="slideCounter" class="font-mono-tech text-xs text-steel/70 dark:text-digital/70">1 / 3</span>
+                </div>
+
+                <h3 id="slideTitle" class="font-display text-3xl sm:text-4xl font-bold uppercase leading-[1.02] text-navy dark:text-white mb-4">
+                  Portal para Centros de Apoyo Escolar
+                </h3>
+
+                <p id="slideDesc" class="text-sm sm:text-[15px] text-steel dark:text-platinum/75 leading-relaxed mb-6">
+                  Trabajo grupal de Diseño Web I orientado a reducir la brecha digital de centros de apoyo escolar en barrios de Santa Cruz de la Sierra. Difunde propuesta educativa, niveles, servicios y contacto bajo estándares W3C (ODS 4 y 8).
+                </p>
+
+                <div class="border-t border-steel/15 dark:border-platinum/10 pt-5 mb-8">
+                  <p class="font-mono-tech text-[10px] uppercase tracking-widest text-steel/75 dark:text-digital mb-2.5">Tecnologías y enfoque</p>
+                  <div id="slideTech" class="flex flex-wrap gap-2 text-xs font-mono-tech text-navy dark:text-platinum"></div>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3">
+                <a id="slideLiveLink" href="https://centro-de-apoyo.vercel.app/" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-5 py-3 rounded-md bg-navy text-white dark:bg-platinum dark:text-navy text-xs font-semibold uppercase tracking-[0.14em] hover:opacity-90 transition">
+                  Abrir sitio en vivo <span aria-hidden="true">↗</span>
+                </a>
+                <a id="slideRepoLink" href="https://github.com/JorginhoDevOps" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2 px-5 py-3 rounded-md border border-steel/30 dark:border-platinum/20 text-xs font-semibold uppercase tracking-[0.14em] hover:border-navy dark:hover:border-white transition">
+                  Ver código
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pestañas inferiores con barra de progreso automática -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-steel/15 dark:divide-platinum/10 border-t border-steel/15 dark:border-platinum/10 bg-[#F7F8F6] dark:bg-navy">
+            <button data-slide="0" type="button" class="slide-tab cursor-pointer text-left p-4 sm:px-6 relative overflow-hidden transition hover:bg-platinum/40 dark:hover:bg-navy-card">
+              <div class="absolute top-0 left-0 right-0 h-0.5 bg-steel/20 dark:bg-platinum/10" aria-hidden="true">
+                <div class="tab-bar h-full bg-navy dark:bg-platinum"></div>
+              </div>
+              <p class="font-mono-tech text-[10px] uppercase tracking-wider text-steel dark:text-digital">01 · Socioformativo</p>
+              <p class="text-sm font-semibold text-navy dark:text-white mt-0.5">Centro de Apoyo Escolar</p>
+            </button>
+
+            <button data-slide="1" type="button" class="slide-tab cursor-pointer text-left p-4 sm:px-6 relative overflow-hidden transition hover:bg-platinum/40 dark:hover:bg-navy-card">
+              <div class="absolute top-0 left-0 right-0 h-0.5 bg-steel/20 dark:bg-platinum/10" aria-hidden="true">
+                <div class="tab-bar h-full bg-navy dark:bg-platinum"></div>
+              </div>
+              <p class="font-mono-tech text-[10px] uppercase tracking-wider text-steel dark:text-digital">02 · Equipo web</p>
+              <p class="text-sm font-semibold text-navy dark:text-white mt-0.5">SRM DEVs</p>
+            </button>
+
+            <button data-slide="2" type="button" class="slide-tab cursor-pointer text-left p-4 sm:px-6 relative overflow-hidden transition hover:bg-platinum/40 dark:hover:bg-navy-card">
+              <div class="absolute top-0 left-0 right-0 h-0.5 bg-steel/20 dark:bg-platinum/10" aria-hidden="true">
+                <div class="tab-bar h-full bg-navy dark:bg-platinum"></div>
+              </div>
+              <p class="font-mono-tech text-[10px] uppercase tracking-wider text-steel dark:text-digital">03 · Individual</p>
+              <p class="text-sm font-semibold text-navy dark:text-white mt-0.5">Hoja de vida web</p>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== CARRUSEL CONTINUO DE TECNOLOGÍAS ==================== -->
+    <section class="marquee-wrap overflow-hidden py-5 border-b border-steel/20 dark:border-platinum/10 bg-platinum/45 dark:bg-navy-soft" aria-label="Tecnologías utilizadas">
+      <div class="marquee-track items-center gap-10 font-mono-tech text-xs sm:text-sm uppercase tracking-[0.2em] text-steel dark:text-digital">
+        <span>HTML5 Semántico</span><span class="opacity-40" aria-hidden="true">/</span>
+        <span>CSS3</span><span class="opacity-40" aria-hidden="true">/</span>
+        <span>Tailwind CSS v4</span><span class="opacity-40" aria-hidden="true">/</span>
+        <span>JavaScript</span><span class="opacity-40" aria-hidden="true">/</span>
+        <span>C# · .NET</span><span class="opacity-40" aria-hidden="true">/</span>
+        <span>Excel VBA</span><span class="opacity-40" aria-hidden="true">/</span>
+        <span>Git &amp; GitHub</span><span class="opacity-40" aria-hidden="true">/</span>
+        <span>Vercel</span><span class="opacity-40" aria-hidden="true">/</span>
+        <span>Estándares W3C</span><span class="opacity-40" aria-hidden="true">/</span>
+        <span>Diseño Responsive</span><span class="opacity-40" aria-hidden="true">/</span>
+
+        <!-- Copia oculta para lectores de pantalla que permite el ciclo infinito sin cortes -->
+        <span aria-hidden="true">HTML5 Semántico</span><span class="opacity-40" aria-hidden="true">/</span>
+        <span aria-hidden="true">CSS3</span><span class="opacity-40" aria-hidden="true">/</span>
+        <span aria-hidden="true">Tailwind CSS v4</span><span class="opacity-40" aria-hidden="true">/</span>
+        <span aria-hidden="true">JavaScript</span><span class="opacity-40" aria-hidden="true">/</span>
+        <span aria-hidden="true">C# · .NET</span><span class="opacity-40" aria-hidden="true">/</span>
+        <span aria-hidden="true">Excel VBA</span><span class="opacity-40" aria-hidden="true">/</span>
+        <span aria-hidden="true">Git &amp; GitHub</span><span class="opacity-40" aria-hidden="true">/</span>
+        <span aria-hidden="true">Vercel</span><span class="opacity-40" aria-hidden="true">/</span>
+        <span aria-hidden="true">Estándares W3C</span><span class="opacity-40" aria-hidden="true">/</span>
+        <span aria-hidden="true">Diseño Responsive</span><span class="opacity-40" aria-hidden="true">/</span>
+      </div>
+    </section>
+
+    <!-- ==================== CAPACIDADES Y FORMACIÓN ==================== -->
+    <section id="capacidades" class="py-16 sm:py-20 border-b border-steel/20 dark:border-platinum/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+        <div class="lg:col-span-7">
+          <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-steel dark:text-digital mb-2">En qué trabajo</p>
+          <h2 class="font-display text-4xl font-bold uppercase tracking-tight text-navy dark:text-white mb-8">Capacidades</h2>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
+            <div class="border-t border-steel/25 dark:border-platinum/15 pt-4">
+              <p class="font-mono-tech text-xs text-steel dark:text-digital mb-1.5">01</p>
+              <h3 class="text-base font-semibold text-navy dark:text-white mb-1.5">Maquetación semántica</h3>
+              <p class="text-sm text-steel dark:text-platinum/70 leading-relaxed">
+                Estructura HTML5 clara, accesible y validada bajo estándares W3C para facilitar el mantenimiento y el SEO básico.
+              </p>
+            </div>
+            <div class="border-t border-steel/25 dark:border-platinum/15 pt-4">
+              <p class="font-mono-tech text-xs text-steel dark:text-digital mb-1.5">02</p>
+              <h3 class="text-base font-semibold text-navy dark:text-white mb-1.5">Interfaces con Tailwind CSS</h3>
+              <p class="text-sm text-steel dark:text-platinum/70 leading-relaxed">
+                Sistemas visuales propios personalizando variables del framework, adaptables a celular, tablet y escritorio.
+              </p>
+            </div>
+            <div class="border-t border-steel/25 dark:border-platinum/15 pt-4">
+              <p class="font-mono-tech text-xs text-steel dark:text-digital mb-1.5">03</p>
+              <h3 class="text-base font-semibold text-navy dark:text-white mb-1.5">Interactividad en JavaScript</h3>
+              <p class="text-sm text-steel dark:text-platinum/70 leading-relaxed">
+                Validación accesible de formularios, carruseles automáticos, menús móviles y persistencia de tema claro/oscuro.
+              </p>
+            </div>
+            <div class="border-t border-steel/25 dark:border-platinum/15 pt-4">
+              <p class="font-mono-tech text-xs text-steel dark:text-digital mb-1.5">04</p>
+              <h3 class="text-base font-semibold text-navy dark:text-white mb-1.5">Automatización y soporte</h3>
+              <p class="text-sm text-steel dark:text-platinum/70 leading-relaxed">
+                Herramientas de escritorio en C# / .NET, macros Excel VBA y trayectoria práctica en gestión administrativa.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="lg:col-span-5 flex flex-col justify-between gap-6">
+          <div class="rounded-xl border border-steel/20 dark:border-platinum/12 bg-white dark:bg-navy-soft p-6 sm:p-7">
+            <p class="font-mono-tech text-xs uppercase tracking-[0.18em] text-steel dark:text-digital mb-5">Formación y trayectoria</p>
+            <ul class="space-y-4 text-sm">
+              <li class="flex justify-between gap-4 pb-4 border-b border-steel/15 dark:border-platinum/10">
+                <div>
+                  <p class="font-semibold text-navy dark:text-white">Ingeniería de Sistemas</p>
+                  <p class="text-xs text-steel dark:text-digital mt-0.5">Universidad Privada Domingo Savio (UPDS)</p>
+                </div>
+                <span class="font-mono-tech text-xs text-steel dark:text-digital shrink-0">En curso</span>
+              </li>
+              <li class="flex justify-between gap-4 pb-4 border-b border-steel/15 dark:border-platinum/10">
+                <div>
+                  <p class="font-semibold text-navy dark:text-white">Inglés · Módulo 5</p>
+                  <p class="text-xs text-steel dark:text-digital mt-0.5">Academia de Idiomas (ADI - UPDS)</p>
+                </div>
+                <span class="font-mono-tech text-xs text-steel dark:text-digital shrink-0">En curso</span>
+              </li>
+              <li class="flex justify-between gap-4">
+                <div>
+                  <p class="font-semibold text-navy dark:text-white">Gestión operativa y trámites</p>
+                  <p class="text-xs text-steel dark:text-digital mt-0.5">GDCON · Imcruz · Servitrámites Bolivia</p>
+                </div>
+                <span class="font-mono-tech text-xs text-steel dark:text-digital shrink-0">2008 – Hoy</span>
+              </li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== PROCESO DE TRABAJO ==================== -->
+    <section id="proceso" class="py-16 sm:py-20 border-b border-steel/20 dark:border-platinum/10">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-steel dark:text-digital mb-2">Metodología</p>
+        <h2 class="font-display text-4xl font-bold uppercase tracking-tight text-navy dark:text-white mb-8">Cómo construyo cada sitio</h2>
+
+        <div class="rounded-xl border border-steel/20 dark:border-platinum/12 bg-white dark:bg-navy-soft grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-steel/15 dark:divide-platinum/10">
+          <div class="p-6">
+            <p class="font-mono-tech text-xs text-steel dark:text-digital mb-2">01 · DIAGNÓSTICO</p>
+            <p class="text-sm text-steel dark:text-platinum/75 leading-relaxed">Definición de objetivos, público y contenido esencial.</p>
+          </div>
+          <div class="p-6">
+            <p class="font-mono-tech text-xs text-steel dark:text-digital mb-2">02 · WIREFRAMES</p>
+            <p class="text-sm text-steel dark:text-platinum/75 leading-relaxed">Arquitectura de información, jerarquía visual y paleta.</p>
+          </div>
+          <div class="p-6">
+            <p class="font-mono-tech text-xs text-steel dark:text-digital mb-2">03 · MAQUETACIÓN</p>
+            <p class="text-sm text-steel dark:text-platinum/75 leading-relaxed">HTML5 semántico, Tailwind CSS y adaptación móvil.</p>
+          </div>
+          <div class="p-6">
+            <p class="font-mono-tech text-xs text-steel dark:text-digital mb-2">04 · VALIDACIÓN</p>
+            <p class="text-sm text-steel dark:text-platinum/75 leading-relaxed">Pruebas W3C, accesibilidad y revisión en dispositivos.</p>
+          </div>
+          <div class="p-6">
+            <p class="font-mono-tech text-xs text-steel dark:text-digital mb-2">05 · DESPLIEGUE</p>
+            <p class="text-sm text-steel dark:text-platinum/75 leading-relaxed">Versionado en GitHub y publicación continua en Vercel.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACTO ==================== -->
+    <section id="contacto" class="py-16 sm:py-20">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="rounded-2xl border border-steel/25 dark:border-platinum/15 bg-navy text-white p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-6">
+            <p class="font-mono-tech text-xs uppercase tracking-[0.2em] text-digital mb-3">Contacto directo</p>
+            <h2 class="font-display text-4xl sm:text-5xl font-bold uppercase leading-[0.95]">
+              Conversemos sobre<br>tu próximo proyecto
+            </h2>
+          </div>
+          <div class="lg:col-span-6 lg:border-l lg:border-platinum/15 lg:pl-10 space-y-3 text-sm text-platinum/85">
+            <p><a href="mailto:jorge.moreno@pkfbolivia.com" class="hover:text-white underline underline-offset-4">jorge.moreno@pkfbolivia.com</a></p>
+            <p><a href="tel:+59167851204" class="hover:text-white">+591 67851204</a> · Santa Cruz de la Sierra, Bolivia</p>
+            <div class="pt-3 flex flex-wrap gap-3">
+              <a href="https://github.com/JorginhoDevOps" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-md bg-platinum text-navy text-xs font-semibold uppercase tracking-wider hover:opacity-90 transition">
+                GitHub ↗
+              </a>
+              <a href="https://www.linkedin.com/in/jorge-armando-moreno-vargas-b238a0175" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-md border border-platinum/30 text-platinum text-xs font-semibold uppercase tracking-wider hover:border-white transition">
+                LinkedIn ↗
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="container">© <span id="year">2026</span> Jorge Armando Moreno Vargas.</div>
+  <footer class="border-t border-steel/20 dark:border-platinum/10 py-6 text-xs text-steel dark:text-digital">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-wrap justify-between gap-2 font-mono-tech">
+      <span>© <span id="year">2026</span> Jorge Armando Moreno Vargas</span>
+      <span>HTML5 · Tailwind CSS v4 · JavaScript</span>
+    </div>
   </footer>
 
   <script src="assets/js/script.js"></script>
