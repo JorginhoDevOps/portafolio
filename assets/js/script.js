@@ -135,6 +135,15 @@ const SLIDES = [
     urlDisplay: "hoja-de-vida-jorge-moreno.vercel.app",
     live: "https://hoja-de-vida-jorge-moreno.vercel.app/",
     repo: "https://github.com/JorginhoDevOps/Hoja-de-vida"
+  },
+  {
+    tag: "04 / Tienda digital · Bootstrap 5",
+    title: "GameStore",
+    desc: "Tienda digital de videojuegos responsive con estética oscura glassmorphism. Incluye barra de navegación con menús desplegables, carrusel automático de 5 lanzamientos destacados, catálogo interactivo y carrito de compras en JavaScript.",
+    tech: ["HTML5", "Bootstrap 5", "CSS3", "JavaScript", "Responsive"],
+    urlDisplay: "gamestore-flax.vercel.app",
+    live: "https://gamestore-flax.vercel.app/",
+    repo: "https://github.com/JorginhoDevOps/gamestore"
   }
 ];
 
